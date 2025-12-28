@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Happy Birthday, Loveey — Cool</title>
+    <meta name="description" content="Modern birthday surprise with photos, mini‑player, and compliments." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
+    <style>
+      :root{ --bg1:#0f1020; --bg2:#171830; --text:#e6e8ef; --muted:#a8a9b6; --card:#121324d9; --border:#26283f; --accent:#ff3b7f; --accent2:#64fcd9; --shadow:0 14px 34px #00000055; }
+      *{box-sizing:border-box}
+      body{margin:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--text);background:linear-gradient(180deg,var(--bg1),var(--bg2));overflow-x:hidden}
+      h1,h2,h3{font-family:'Outfit','Inter',sans-serif;letter-spacing:.2px;margin:0}
+      .container{max-width:960px;margin:0 auto;padding:22px 16px 160px;position:relative}
+      .panel{display:none;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
+      .panel.active{display:block;animation:fade .45s ease}
+      @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+      .center{text-align:center}
+      .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+      .btn{border:0;border-radius:999px;padding:12px 18px;font-weight:700;background:var(--accent);color:#fff;cursor:pointer;box-shadow:0 10px 24px #ff3b7f30;transition:transform .08s ease,box-shadow .2s ease}
+      .btn:hover{transform:translateY(-1px);box-shadow:0 14px 30px #ff3b7f3a}
+      .btn.ghost{background:#1a1b32;border:1px solid var(--border);color:var(--text)}
+      .btn.outline{background:transparent;border:2px solid var(--accent);color:var(--text)}
+      .pill{display:inline-block;padding:6px 12px;background:#1a1b32;border:1px solid var(--border);border-radius:999px;font-weight:700;color:var(--accent)}
+      .subtitle{opacity:.8;margin:6px 0 12px}
+      .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+      .card{background:#161733;border:1px solid var(--border);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+      /* Flip cards */
+      .flip{perspective:1200px;cursor:pointer}
+      .flip-inner{position:relative;width:100%;padding-top:135%;transform-style:preserve-3d;transition:transform .7s ease}
+      .flip.flipped .flip-inner{transform:rotateY(180deg)}
+      .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:grid;place-items:center;padding:12px}
+      .front.photo{background-size:cover;background-position:center;border-radius:16px;border:1px solid var(--border);box-shadow:0 14px 28px #00000035}
+      .back{background:#141533;border:1px solid var(--border);transform:rotateY(180deg);line-height:1.6}
+      /* Cake */
+      .cake-wrap{position:relative}
+      #cakeCanvas{width:100%;background:linear-gradient(180deg,#151638,#0f1020);border-radius:16px;border:1px solid var(--border);box-shadow:var(--shadow);touch-action:none}
+      .status{text-align:center;margin-top:8px;font-weight:700}
+      /* Envelope */
+      .envelope{width:100%;max-width:440px;margin:0 auto;position:relative;perspective:1200px}
+      .env-body{position:relative;background:#151638;height:220px;border-radius:16px;border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden}
+      .letter{position:absolute;inset:16px;background:#101224;border:1px solid var(--border);border-radius:12px;padding:16px;transform:translateY(140%);transition:transform .7s ease}
+      .envelope.open .letter{transform:translateY(0)}
+      .final{text-align:center;padding:20px 0}
+      /* Mini player */
+      .player{position:fixed;left:0;right:0;bottom:0;background:#10111fE6;border-top:1px solid var(--border);backdrop-filter:blur(8px);z-index:5}
+      .player-inner{max-width:960px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:12px}
+      .play-btn{width:40px;height:40px;border-radius:10px;background:var(--accent);color:#fff;border:0;cursor:pointer;box-shadow:0 10px 24px #ff3b7f30}
+      .track-title{font-weight:700}
+      .muted{color:var(--muted)}
+    </style>
+  </head>
+  <body>
+    <canvas id="confettiCanvas"></canvas>
+    <div class="container">
+
+      <!-- Intro -->
+      <section class="panel active" id="panel-1">
+        <div class="center">
+          <p class="pill">Dec 30 • Turning 19</p>
+          <h1 style="font-size:clamp(2rem,6vw,2.6rem)">Happy Birthday, Loveey</h1>
+          <p class="subtitle">Clean, modern, and all about celebrating you. Tap through the surprises.</p>
+          <div class="cta">
+            <button class="btn" id="startBtn">Start</button>
+            <button class="btn ghost" id="soundBtn">Enable sound</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Playlist -->
+      <section class="panel" id="panel-2">
+        <h2 style="text-align:center">Playlist</h2>
+        <p class="subtitle" style="text-align:center">Tap play to set the vibe. Minimal and chill.</p>
+        <div class="grid" id="playlist"></div>
+        <div class="cta"><button class="btn" data-next="panel-3">Continue</button></div>
+      </section>
+
+      <!-- Wish -->
+      <section class="panel" id="panel-3">
+        <h2 style="text-align:center">Make a wish</h2>
+        <p class="subtitle" style="text-align:center">Close your eyes and go big. You’ve got this.</p>
+        <div class="cta"><button class="btn" id="wishBtn">I made my wish</button></div>
+      </section>
+
+      <!-- Cake -->
+      <section class="panel" id="panel-4">
+        <h2 style="text-align:center">Slice to unlock</h2>
+        <p class="subtitle" style="text-align:center">Drag to slice — clean cut unlocks the next part.</p>
+        <div class="cake-wrap">
+          <canvas id="cakeCanvas" width="820" height="520"></canvas>
+        </div>
+        <div class="status" id="cakeStatus">Draw a line across the area to cut.</div>
+        <div class="cta"><button class="btn ghost hidden" id="cakeContinue">Next</button></div>
+      </section>
+
+      <!-- Photo flip cards -->
+      <section class="panel" id="panel-5">
+        <h2 style="text-align:center">Photo cards</h2>
+        <p class="subtitle" style="text-align:center">Tap to flip for a small compliment.</p>
+        <div class="grid" id="flipGrid"></div>
+        <div class="cta"><button class="btn" data-next="panel-6">Open letter</button></div>
+      </section>
+
+      <!-- Letter -->
+      <section class="panel" id="panel-6">
+        <h2 style="text-align:center">Letter</h2>
+        <p class="subtitle" style="text-align:center">A short note from a friend who appreciates you.</p>
+        <div class="envelope" id="envelope">
+          <div class="env-body">
+            <div class="letter" id="letter">
+              <h3>To the birthday star, Loveey</h3>
+              <p>You bring good energy — the kind that makes regular days feel better and fun days feel memorable. Calm, kind, and consistently solid.</p>
+              <p>This year, I hope you get more wins, more peace, and more of the small joys that make life comfortable. Keep going — you’ve got range.</p>
+              <p>Happy Birthday! Always cheering for you.</p>
+            </div>
+          </div>
+        </div>
+        <div class="cta">
+          <button class="btn" id="openLetter">Open</button>
+          <button class="btn ghost" data-next="panel-7">Back to start</button>
+        </div>
+      </section>
+
+      <!-- Final -->
+      <section class="panel" id="panel-7">
+        <div class="final">
+          <h2>Happy Birthday</h2>
+          <p class="subtitle">Simple. Clean. All about celebrating you.</p>
+          <div class="cta"><button class="btn" data-next="panel-1">Start again</button></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Sticky mini‑player -->
+    <div class="player">
+      <div class="player-inner">
+        <button class="play-btn" id="playerToggle">▶</button>
+        <div>
+          <div class="track-title" id="playerTitle">No track selected</div>
+          <div class="muted" id="playerHint">Pick a track from the playlist.</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const q = (s)=>document.querySelector(s);
+      const qa = (s)=>Array.from(document.querySelectorAll(s));
+      function show(id){ qa('.panel').forEach(p=>p.classList.remove('active')); q('#'+id)?.classList.add('active'); }
+      function burst(n=140){ if(window.confetti) confetti({ particleCount:n, spread:70, origin:{y:.6} }); }
+      qa('[data-next]').forEach(b=> b.addEventListener('click',()=>{ burst(120); show(b.dataset.next); }));
+      q('#startBtn').addEventListener('click',()=>{ burst(200); show('panel-2'); });
+      q('#wishBtn').addEventListener('click',()=>{ burst(180); show('panel-4'); });
+      (function audio(){
+        const audio = new Audio(); audio.preload = 'none'; audio.volume = 0.9; let current = null;
+        const toggle = q('#playerToggle'); const titleEl = q('#playerTitle'); const hintEl = q('#playerHint');
+        function setTrack(t){ current = t; audio.src = t.src; titleEl.textContent = t.title; hintEl.textContent = t.artist || ''; }
+        function play(){ audio.play().then(()=>{ toggle.textContent='⏸'; }).catch(()=>{ alert('Enable sound first.'); }); }
+        function pause(){ audio.pause(); toggle.textContent='▶'; }
+        toggle.addEventListener('click',()=>{ if(!current){ alert('Pick a track from the playlist.'); return; } if(audio.paused) play(); else pause(); });
+        q('#soundBtn').addEventListener('click',()=>{ hintEl.textContent='Sound enabled. Pick a track.'; });
+        window.__player = { setTrack, play, pause };
+      })();
+      (function playlist(){
+        const tracks = [
+          { title:'Cozy Lofi', artist:'Soft study vibe', cover:'https://i.imgur.com/IkzvtQq.png', src:'https://cdn.pixabay.com/download/audio/2022/03/15/audio_c547a30a30.mp3?filename=lofi-study-112191.mp3' },
+          { title:'Dreamy Ambient', artist:'Calm & cute', cover:'https://i.imgur.com/7U7sVpq.png', src:'https://cdn.pixabay.com/download/audio/2023/10/23/audio_99f0f7f0bd.mp3?filename=dreamy-ambient-174779.mp3' },
+          { title:'Spring Step', artist:'Light upbeat', cover:'https://i.imgur.com/2YQW3ZG.png', src:'https://cdn.pixabay.com/download/audio/2022/03/15/audio_31d0484f83.mp3?filename=spring-in-my-step-112193.mp3' },
+          { title:'The Best Day', artist:'Warm happy', cover:'https://i.imgur.com/J8uYwVc.png', src:'https://cdn.pixabay.com/download/audio/2022/10/10/audio_0ab6d1ab3a.mp3?filename=the-best-day-123110.mp3' }
+        ];
+        const wrap = q('#playlist');
+        tracks.forEach((t,i)=>{
+          const card = document.createElement('div'); card.className='card';
+          card.innerHTML = `<div style="display:flex;gap:12px;align-items:center;">
+            <div style="width:72px;height:72px;border-radius:14px;background:#1f2140 url(${t.cover}) center/cover no-repeat;border:1px solid var(--border)"></div>
+            <div style="flex:1;">
+              <div style="font-weight:800">${t.title}</div>
+              <div style="opacity:.75">${t.artist}</div>
+            </div>
+            <button class="btn outline" data-play="${i}">Play</button>
+          </div>`;
+          wrap.appendChild(card);
+        });
+        qa('[data-play]').forEach(btn=>{
+          btn.addEventListener('click',()=>{
+            const idx = +btn.dataset.play;
+            window.__player.setTrack(tracks[idx]);
+            window.__player.play();
+            btn.textContent = 'Playing';
+          });
+        });
+      })();
+      (function cake(){
+        const c = q('#cakeCanvas'); const ctx = c.getContext('2d'); const status = q('#cakeStatus'); const next = q('#cakeContinue');
+        let drawing=false, pts=[];
+        function resize(){ const r=c.getBoundingClientRect(); c.width=r.width*2; c.height=r.height*2; ctx.scale(2,2); }
+        resize(); window.addEventListener('resize',resize);
+        function pos(e){ const r=c.getBoundingClientRect(); const x=(e.touches?e.touches[0].clientX:e.clientX)-r.left; const y=(e.touches?e.touches[0].clientY:e.clientY)-r.top; return {x,y}; }
+        function start(e){ drawing=true; pts=[pos(e)]; }
+        function move(e){ if(!drawing) return; const p=pos(e); const prev=pts[pts.length-1]; ctx.strokeStyle= getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(); ctx.lineWidth=5; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(prev.x,prev.y); ctx.lineTo(p.x,p.y); ctx.stroke(); pts.push(p); if(len()>220){ success(); } }
+        function end(){ drawing=false; }
+        function len(){ let d=0; for(let i=1;i<pts.length;i++){ const dx=pts[i].x-pts[i-1].x; const dy=pts[i].y-pts[i-1].y; d+=Math.hypot(dx,dy);} return d; }
+        function success(){ drawing=false; status.textContent='Perfect cut.'; next.classList.remove('hidden'); burst(200); }
+        ['mousedown','touchstart'].forEach(e=>c.addEventListener(e,start));
+        ['mousemove','touchmove'].forEach(e=>c.addEventListener(e,move));
+        ['mouseup','mouseleave','touchend','touchcancel'].forEach(e=>c.addEventListener(e,end));
+        next.addEventListener('click',()=> show('panel-5'));
+      })();
+      (function flips(){
+        const imgs = [
+          'images/loveey-1.jpeg','images/loveey-2.jpeg','images/loveey-3.jpeg','images/loveey-4.jpeg',
+          'images/loveey-5.jpeg','images/loveey-6.jpeg','images/loveey-7.jpeg'
+        ];
+        const quotes = [
+          'You make regular days feel premium. Keep going.',
+          'Kind, calm, consistent — solid combo.',
+          'Low‑key cool. High‑key kind.',
+          'Good energy. Good person. Good story.',
+          'Soft but strong — balanced.',
+          'People feel lucky around you.',
+          'More wins, more peace, more small joys.'
+        ];
+        const grid = q('#flipGrid');
+        imgs.forEach((src,i)=>{
+          const el = document.createElement('div'); el.className='flip';
+          const text = quotes[i % quotes.length];
+          el.innerHTML = `<div class="flip-inner">
+            <div class="face front photo" style="background-image:url('${src}')"></div>
+            <div class="face back">${text}</div>
+          </div>`;
+          el.addEventListener('click',()=> el.classList.toggle('flipped'));
+          grid.appendChild(el);
+        });
+      })();
+      (function letter(){ const env=q('#envelope'); q('#openLetter').addEventListener('click',()=>{ env.classList.add('open'); burst(160); }); })();
+      q('#panel-7 [data-next]').addEventListener('click',()=> show('panel-1'));
+      window.addEventListener('load',()=> burst(160));
+    </script>
+  </body>
+</html>
