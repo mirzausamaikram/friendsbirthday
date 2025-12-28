@@ -1,28 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>Happy Birthday, Loveey! 🎉</title>
-        <meta name="description" content="A cute birthday surprise for Loveey with animations, messages, and photos." />
-        <meta property="og:title" content="Happy Birthday, Loveey!" />
-        <meta property="og:description" content="Tap to open your surprise ✨" />
-        <meta property="og:type" content="website" />
-        <meta property="og:image" content="assets/og-cover.png" />
-        <meta name="theme-color" content="#ff7ac8" />
-        <style>
-            :root {
-                --bg1: #fff0f7;
-                --bg2: #ffe3f0;
-                --primary: #d81b60;
-                --accent: #ff7ac8;
-                --text: #6b0f3b;
-                --card: #ffffffcc;
-            }
-            * { box-sizing: border-box; }
-            html, body { height: 100%; }
-            <!DOCTYPE html>
-            <html lang="en">
             <head>
                 <meta charset="UTF-8" />
                 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -52,12 +29,12 @@
                         overflow-x: hidden;
                     }
                     h1,h2,h3 { font-family: 'Sora', 'Nunito', sans-serif; }
-                    .container { max-width: 960px; margin: 0 auto; padding: 20px 16px 120px; position: relative; }
-                    .panel { display: none; background: var(--card); border-radius: 20px; padding: 20px; box-shadow: var(--shadow); backdrop-filter: blur(8px); }
+                    .container { max-width: 960px; margin: 0 auto; padding: 20px 16px 120px; position: relative; display: flex; flex-direction: column; gap: 50px; }
+                    .panel { display: none; background: var(--card); border-radius: 20px; padding: 32px; box-shadow: var(--shadow); backdrop-filter: blur(8px); }
                     .panel.active { display: block; animation: fadeIn .6s ease; }
                     @keyframes fadeIn { from { opacity: 0; transform: translateY(12px);} to { opacity: 1; transform: translateY(0);} }
                     .center { text-align: center; }
-                    .cta-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+                    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 20px; margin-bottom: 0; }
                     .btn { border: none; border-radius: 999px; padding: 12px 18px; font-weight: 700; background: var(--accent); color: #fff; box-shadow: 0 10px 24px #ff2fb230; cursor: pointer; }
                     .btn.outline { background: transparent; color: var(--text); border: 2px solid var(--accent); }
                     .btn.ghost { background: #fff; color: var(--text); }
@@ -65,8 +42,8 @@
                     .emoji { font-size: 1.2rem; }
                     canvas#confettiCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
                     .noise { position: fixed; inset: 0; pointer-events: none; z-index: 0; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/></filter><rect width="160" height="160" filter="url(%23n)" opacity="0.12"/></svg>'); background-size: 220px 220px; mix-blend-mode: overlay; opacity: 0.35; }
-                    .section-title { font-size: clamp(1.8rem, 6vw, 2.4rem); margin: 4px 0 10px; text-align: center; }
-                    .subtitle { text-align: center; opacity: .85; margin: 0 0 12px; }
+                    .section-title { font-size: clamp(1.8rem, 6vw, 2.4rem); margin: 0 0 12px; text-align: center; }
+                    .subtitle { text-align: center; opacity: .85; margin: 0 0 20px; }
                     .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
                     .card { background: #fff; border-radius: 16px; padding: 14px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
                     /* Flip cards */
@@ -87,8 +64,13 @@
                     .chip { padding:6px 10px; border-radius:12px; background:#ffffffaa; border:1px solid #f3dfff; box-shadow:0 6px 14px #0000000d; font-weight:700; color:var(--text); }
                     /* Envelope */
                     .envelope { width: 100%; max-width: 420px; margin: 0 auto; position: relative; perspective: 1200px; }
-                    .envelope-body { position: relative; background: linear-gradient(135deg,#ffd1e8,#ffeef7); height: 220px; border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
-                    .letter { position: absolute; inset: 16px; background: #fff; border-radius: 12px; padding: 16px; transform: translateY(140%); transition: transform .7s ease; box-shadow: 0 12px 30px #00000015; }
+                    .envelope-body { position: relative; background: linear-gradient(135deg,#ffd1e8,#ffeef7); min-height: 280px; border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
+                    .letter { position: absolute; inset: 12px; background: #fff; border-radius: 12px; padding: 14px; transform: translateY(140%); transition: transform .7s ease; box-shadow: 0 12px 30px #00000015; font-size: 0.95rem; line-height: 1.6; max-height: calc(100% - 24px); overflow-y: auto; -webkit-overflow-scrolling: touch; }
+                    .letter::-webkit-scrollbar { width: 8px; }
+                    .letter::-webkit-scrollbar-track { background: transparent; }
+                    .letter::-webkit-scrollbar-thumb { background: #e9d3ee; border-radius: 8px; }
+                    .letter h3 { margin: 0 0 10px; font-size: 1.1rem; }
+                    .letter p { margin: 8px 0; }
                     .envelope.open .letter { transform: translateY(0); }
                     .sparkle { position: absolute; width: 10px; height: 10px; background: #ffd166; border-radius: 50%; filter: blur(1px); animation: pop 1.2s ease infinite; }
                     @keyframes pop { 0% { transform: scale(0.8); opacity: .8;} 50% { transform: scale(1.3); opacity:1;} 100% { transform: scale(0.8); opacity:.4;} }
@@ -102,26 +84,76 @@
                     .countdown-fill { height: 100%; width: 0%; background: linear-gradient(90deg,#ff2fb2,#ff9ad8,#2be3c9); transition: width .5s ease; box-shadow: 0 8px 16px #ff2fb220; }
                     .countdown.hot { animation: pulse 1s infinite; }
                     @keyframes pulse { 0% { transform: scale(1); box-shadow: 0 8px 20px #ff2fb220; } 50% { transform: scale(1.02); box-shadow: 0 10px 26px #ff2fb240; } 100% { transform: scale(1); box-shadow: 0 8px 20px #ff2fb220; } }
+                    /* Background birthday animation */
+                    .bg-anim { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+                    .balloon { position: absolute; bottom: -20vh; border-radius: 50%; box-shadow: 0 10px 22px rgba(0,0,0,.15); animation: balloonUp 18s linear infinite; opacity: .28; }
+                    .balloon::after { content: ""; position: absolute; left: 50%; bottom: -26px; width: 2px; height: 30px; background: #d9c2ff; transform: translateX(-50%); opacity: .6; }
+                    @keyframes balloonUp {
+                        0% { transform: translateY(0) translateX(0) rotate(0deg); }
+                        25% { transform: translateY(-25vh) translateX(-8px) rotate(-2deg); }
+                        50% { transform: translateY(-55vh) translateX(10px) rotate(2deg); }
+                        75% { transform: translateY(-85vh) translateX(-6px) rotate(-1deg); }
+                        100% { transform: translateY(-120vh) translateX(0) rotate(0deg); }
+                    }
+                    /* Extra background effects: subtle sparkles + floating ribbons */
+                    .twinkle { position: absolute; width: 6px; height: 6px; border-radius: 50%;
+                        background: radial-gradient(circle at 50% 50%, #ffffff 15%, #ffe9fb 40%, transparent 70%);
+                        box-shadow: 0 0 8px rgba(255, 255, 255, 0.55);
+                        opacity: 0.5; animation: twinkle 3.2s ease-in-out infinite; }
+                    @keyframes twinkle { 0%, 100% { transform: scale(0.7); opacity: 0.35; } 50% { transform: scale(1.05); opacity: 0.95; } }
+                    .bg-ribbon { position: absolute; width: 3px; height: 64px; border-radius: 999px;
+                        background: linear-gradient(180deg, #ff2fb2, #ffd166 55%, #2be3c9);
+                        filter: saturate(1.1);
+                        opacity: 0.22; animation: ribbonFloat var(--rDur, 16s) linear forwards; }
+                    @keyframes ribbonFloat { 0% { transform: translateY(0) translateX(0) rotate(8deg);} 50% { transform: translateY(-60vh) translateX(20px) rotate(-3deg);} 100% { transform: translateY(-115vh) translateX(-12px) rotate(5deg);} }
+                    /* Hero decorations */
+                    .hero-panel { position: relative; min-height: auto; padding: 40px 0; display: flex; align-items: center; justify-content: center; }
+                    .hero-decoration { position: absolute; font-size: 3.5rem; opacity: 0.15; animation: float 6s ease-in-out infinite; pointer-events: none; }
+                    @keyframes float { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-20px) rotate(5deg); } }
+                    .hero-decoration:nth-child(2) { animation-delay: 0.5s; animation-duration: 7s; }
+                    .hero-decoration:nth-child(3) { animation-delay: 1s; animation-duration: 8s; }
+                    .hero-decoration:nth-child(4) { animation-delay: 1.5s; animation-duration: 9s; }
+                    .scroll-hint { margin-top: 24px; font-weight: 600; color: var(--accent); opacity: 0.8; animation: bounce-gentle 2s infinite; font-size: 0.95rem; }
+                    @keyframes bounce-gentle { 0%, 100% { transform: translateY(0); opacity: 0.6; } 50% { transform: translateY(8px); opacity: 1; } }
+                    /* Spinner */
+                    .gift-container { text-align: center; padding: 0 16px; }
+                    .spinner-wrapper { position: relative; width: 100%; max-width: 320px; height: 320px; margin: 20px auto 30px; }
+                    .spinner { width: 100%; height: 100%; position: relative; border-radius: 50%; background: conic-gradient(from 0deg, #ff2fb2 0deg 90deg, #2be3c9 90deg 180deg, #ffd166 180deg 270deg, #ff7ac8 270deg 360deg); box-shadow: 0 16px 40px #ff2fb240, inset 0 0 0 6px #fff; will-change: transform; }
+                    .slice { position: absolute; width: 100%; height: 100%; clip-path: polygon(50% 50%, 50% 0%, 100% 0%); transform: rotate(calc(var(--index) * 90deg)); }
+                    .slice span { position: absolute; text-align: center; font-weight: 800; color: #fff; font-size: 0.7rem; line-height: 1.3; text-shadow: 0 4px 12px rgba(0,0,0,0.7); width: 55px; left: 58%; top: 20%; transform: rotate(calc(var(--index) * -90deg)); }
+                    .pointer { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 2.4rem; z-index: 10; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.3)); }
+                    #spinBtn { margin-top: 28px; margin-bottom: 16px; padding: 14px 32px; font-size: 1rem; cursor: pointer; }
+                    #spinBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+                    /* Gift reveal */
+                    .gift-reveal { text-align: center; margin-top: 30px; padding: 20px 0; }
+                    .gift-box { width: 120px; height: 120px; margin: 0 auto 16px; position: relative; perspective: 1200px; animation: bounceGift 0.8s ease; }
+                    @keyframes bounceGift { 0%, 100% { transform: scale(1) rotateY(0); } 50% { transform: scale(1.1) rotateY(180deg); } }
+                    .box-top { position: absolute; width: 120px; height: 60px; background: linear-gradient(135deg, #ff2fb2 0%, #ff7ac8 100%); border-radius: 10px 10px 0 0; top: 0; left: 0; box-shadow: inset 0 2px 8px rgba(255,255,255,0.3); }
+                    .box-bottom { position: absolute; width: 120px; height: 60px; background: linear-gradient(135deg, #ff7ac8 0%, #ff2fb2 100%); border-radius: 0 0 10px 10px; bottom: 0; left: 0; box-shadow: inset 0 -2px 8px rgba(0,0,0,0.1); }
+                    .ribbon { position: absolute; width: 120px; height: 16px; background: linear-gradient(90deg, #2be3c9 0%, #ffd166 100%); top: 50%; left: 0; transform: translateY(-50%); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+                    .gift-message { font-size: 1.1rem; font-weight: 700; color: var(--accent); margin: 12px 0; padding: 0 16px; animation: slideIn 0.6s ease; line-height: 1.6; }
+                    @keyframes slideIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
                 </style>
             </head>
             <body>
                 <canvas id="confettiCanvas"></canvas>
                 <div class="noise" aria-hidden="true"></div>
+                <div class="bg-anim" id="bgAnim" aria-hidden="true"></div>
                 <div class="container">
 
                     <!-- Intro -->
-                    <section class="panel active" id="panel-1">
+                    <section class="panel active hero-panel" id="panel-1">
                         <div class="center">
                             <p class="pill">Dec 30 • Turning 19</p>
                             <h1 class="section-title" style="animation: bounce 2s infinite">Happy Birthday, Loveey! 💖🎂</h1>
-                            <p class="subtitle">Hello Kitty x Spiderman mashup energy, pastel hugs, and a page full of surprises — just for you (friend mode).</p>
+                            <p class="subtitle">Hello Kitty x Spiderman mashup energy, pastel hugs, and a page full of surprises — just for you.</p>
                             <div class="pill countdown" id="countdown">Loading countdown…</div>
                             <div class="countdown-progress" aria-hidden="true">
                                 <div class="countdown-fill" id="countFill"></div>
                             </div>
                             <div class="cta-row">
                                 <button class="btn" id="startBtn">Let's gooo ✨</button>
-                                <button class="btn outline" id="confettiBtn">Confetti pop</button>
+                                <button class="btn outline" id="confettiBtn">Make it rain! 🎊</button>
                             </div>
                         </div>
                     </section>
@@ -137,42 +169,42 @@
                         </div>
                     </section>
 
-                    <!-- Wish making -->
+                    <!-- Gift section -->
                     <section class="panel" id="panel-3">
-                        <h2 class="section-title">Time to Make a Wish! 🕯️</h2>
-                        <p class="subtitle">Close your eyes, think of everything your heart desires. I’ll hold the space while you wish.</p>
-                        <div class="center" style="font-size:3rem; margin: 16px 0;">🎀😺🎂🕯️🕸️</div>
-                        <div class="cta-row"><button class="btn" id="wishBtn">I've made my wish! 💫</button></div>
+                        <h2 class="section-title">Time to Get a Gift! 🎁</h2>
+                        <p class="subtitle">Let's spin the wheel and discover what amazing gift awaits you!</p>
+                        <div class="center" style="font-size:3rem; margin: 16px 0;">🎀😺🎂🎁✨</div>
+                        <div class="cta-row"><button class="btn" id="wishBtn" data-next="panel-4">Let's spin! 💫</button></div>
                     </section>
 
                     <!-- Cake cutting -->
                     <section class="panel" id="panel-4">
-                        <h2 class="section-title">Virtual Cake Cutting 🎂</h2>
-                        <p class="subtitle">Drag your finger to slice the cake. When you cut, magic happens!</p>
-                        <div class="chips">
-                            <span class="chip">Single clean slice</span>
-                            <span class="chip">Pop + confetti reward</span>
-                            <span class="chip">Unlocks next section</span>
-                        </div>
-                        <div class="center" style="margin:10px 0 14px;">
-                            <div class="pill" id="wishLine">Tap reveal to see a tiny wish</div>
-                            <div class="cta-row" style="margin-top:10px;">
-                                <button class="btn outline" id="tinyWishBtn">Reveal a tiny wish</button>
+                        <h2 class="section-title">What's Your Gift? 🎁</h2>
+                        <p class="subtitle">Spin the wheel to discover what you're getting for your birthday!</p>
+                        
+                        <div class="gift-container">
+                            <div class="spinner-wrapper">
+                                <div class="spinner" id="spinner">
+                                    <div class="slice" style="--index: 0;"><span>🌏 Trip to<br>Macau</span></div>
+                                    <div class="slice" style="--index: 1;"><span>🏙️ Trip to<br>Shenzhen</span></div>
+                                    <div class="slice" style="--index: 2;"><span>🍽️ Korean<br>Dinner</span></div>
+                                    <div class="slice" style="--index: 3;"><span>🍫<br>Chocolate</span></div>
+                                </div>
+                                <div class="pointer">▼</div>
                             </div>
+                            
+                            <button class="btn" id="spinBtn" style="margin-top: 20px;">Spin the wheel! ✨</button>
                         </div>
-                        <div class="cake-wrap">
-                            <canvas id="cakeCanvas" width="800" height="520"></canvas>
-                        </div>
-                        <div class="status" id="cakeStatus">Draw a line across the cake to cut.</div>
-                        <div class="cta-row"><button class="btn hidden" id="cakeContinue">Perfect! Next surprise ➜</button></div>
-                    </section>
 
-                    <!-- Flip cards -->
-                    <section class="panel" id="panel-5">
-                        <h2 class="section-title">Birthday Wish Cards 💌</h2>
-                        <p class="subtitle">Tap each card to flip for your message.</p>
-                        <div class="card-grid" id="flipGrid"></div>
-                        <div class="cta-row"><button class="btn" data-next="panel-6">Open the love letter ➜</button></div>
+                        <div class="gift-reveal hidden" id="giftReveal">
+                            <div class="gift-box" id="giftBox">
+                                <div class="box-top"></div>
+                                <div class="box-bottom"></div>
+                                <div class="ribbon"></div>
+                            </div>
+                            <div class="gift-message" id="giftMessage"></div>
+                            <button class="btn" data-next="panel-6" style="margin-top: 16px;">Open Your Letter ➜</button>
+                        </div>
                     </section>
 
                     <!-- Letter -->
@@ -185,10 +217,10 @@
                                 <div class="sparkle" style="left:70%;top:24%; animation-delay:.3s"></div>
                                 <div class="sparkle" style="left:50%;top:8%; animation-delay:.6s"></div>
                                 <div class="letter" id="letter">
-                                    <h3>To the birthday star, Loveey 🌟</h3>
-                                    <p>You bring warm energy everywhere you go — the kind that makes tough days feel lighter and fun days feel unforgettable. Your kindness, your humor, and your spark are rare in the best way.</p>
-                                    <p>This year, I hope you get all the peace you deserve, the wins you’ve worked for, and the little joys that make life cozy. Keep being you — thoughtful, funny, and effortlessly cool.</p>
-                                    <p>Happy Birthday! I’m cheering for you always. You’ve got this. 🎂💖</p>
+                                    <h3>To Loveey 🌟</h3>
+                                    <p>You're the friend who makes bad days good and good days unforgettable. Your kindness? Rare. Your jokes? Fire. Your energy? Contagious (in the best way). Also, your teeth? Not even — which makes your smile even better. It's like a party: every tooth shows up at its own angle and the vibe is immaculate. 😁</p>
+                                    <p>This year, may you get wins, vibes, and endless reasons to smile. Stay cool, stay real, stay you. 💖</p>
+                                    <p>Happy 19! You're amazing. (Yes, I'm saying it. Deal with it.) 🎂✨</p>
                                 </div>
                             </div>
                         </div>
@@ -420,79 +452,46 @@
                     // Wish button
                     q('#wishBtn').addEventListener('click',()=>{ burst(180); showPanel('panel-4'); });
 
-                    // Cake cutting canvas
-                    (function cake(){
-                        const canvas=q('#cakeCanvas');
-                        const ctx=canvas.getContext('2d');
-                        const status=q('#cakeStatus');
-                        const cont=q('#cakeContinue');
-                        let drawing=false, points=[];
-                        function resize(){
-                            const r=canvas.getBoundingClientRect();
-                            ctx.setTransform(1,0,0,1,0,0);
-                            canvas.width=r.width*2; canvas.height=r.height*2;
-                            ctx.scale(2,2);
-                            drawCake();
-                        }
-                        function drawCake(){
-                            const w=canvas.width/2, h=canvas.height/2;
-                            ctx.clearRect(0,0,w,h);
-                            const cx=w/2, cy=h/2;
-                            ctx.save();
-                            // plate
-                            ctx.fillStyle='#f2e7ff';
-                            ctx.beginPath(); ctx.ellipse(cx, cy+70, 220, 38, 0, 0, Math.PI*2); ctx.fill();
-                            // cake base
-                            ctx.fillStyle='#ffe1ed';
-                            ctx.beginPath(); ctx.ellipse(cx, cy+20, 180, 55, 0, 0, Math.PI*2); ctx.fill();
-                            ctx.fillStyle='#ffb5d6';
-                            ctx.fillRect(cx-180, cy-40, 360, 80);
-                            ctx.beginPath(); ctx.ellipse(cx, cy+40, 180, 60, 0, 0, Math.PI*2); ctx.fill();
-                            // drip dots
-                            ctx.fillStyle='#ff7ac8';
-                            for(let i=0;i<8;i++){ const x=cx-150 + i*40; const drop=20+Math.random()*14; ctx.beginPath(); ctx.ellipse(x, cy+drop, 10, 18, 0, 0, Math.PI*2); ctx.fill(); }
-                            // top icing
-                            ctx.fillStyle='#fff7fe';
-                            ctx.beginPath(); ctx.ellipse(cx, cy-40, 170, 46, 0, 0, Math.PI*2); ctx.fill();
-                            // candles
-                            for(let i=-2;i<=2;i++){
-                                const x=cx + i*35;
-                                ctx.fillStyle='#ffd9a8'; ctx.fillRect(x-5, cy-90, 10, 40);
-                                ctx.fillStyle='#6b0f3b'; ctx.fillRect(x-5, cy-90, 10, 6);
-                                ctx.fillStyle='#ffb347'; ctx.beginPath(); ctx.ellipse(x, cy-96, 7, 10, 0, 0, Math.PI*2); ctx.fill();
-                            }
-                            ctx.restore();
-                        }
-                        resize(); window.addEventListener('resize', resize);
-                        function start(e){ e.preventDefault(); drawing=true; points=[getPos(e)]; }
-                        function move(e){ if(!drawing) return; e.preventDefault(); const p=getPos(e); const last=points[points.length-1]; ctx.strokeStyle='#ff7ac8'; ctx.lineWidth=6; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke(); points.push(p); if(length()>220){ success(); } }
-                        function end(e){ if(e) e.preventDefault(); drawing=false; }
-                        function getPos(e){ const rect=canvas.getBoundingClientRect(); const x=(e.touches?e.touches[0].clientX:e.clientX)-rect.left; const y=(e.touches?e.touches[0].clientY:e.clientY)-rect.top; return {x,y}; }
-                        function length(){ let d=0; for(let i=1;i<points.length;i++){ const dx=points[i].x-points[i-1].x; const dy=points[i].y-points[i-1].y; d+=Math.hypot(dx,dy);} return d; }
-                        function success(){ drawing=false; status.textContent='Perfect cut! ✨'; cont.classList.remove('hidden'); burst(200); }
-                        ['mousedown','touchstart'].forEach(evt=>canvas.addEventListener(evt,start));
-                        ['mousemove','touchmove'].forEach(evt=>canvas.addEventListener(evt,move));
-                        ['mouseup','mouseleave','touchend','touchcancel'].forEach(evt=>canvas.addEventListener(evt,end));
-                        cont.addEventListener('click',()=> showPanel('panel-5'));
-                    })();
-
-                    // Flip cards
-                    (function flips(){
-                        const imgs = [
-                            'images/loveey-1.jpeg','images/loveey-2.jpeg','images/loveey-3.jpeg','images/loveey-4.jpeg',
-                            'images/loveey-5.jpeg','images/loveey-6.jpeg','images/loveey-7.jpeg'
+                    // Spinner gift selector
+                    (function spinner(){
+                        const gifts = [
+                            'Get ready for a magical trip to Macau! Shopping, lights, and fun await! ✨',
+                            'Adventure in Shenzhen! Modern city vibes and incredible experiences! 🌃',
+                            'A delicious Korean feast with all your favorites! 🍽️ So much yum!',
+                            'Sweet, luxurious chocolate just for you! Because you deserve something special 🍫'
                         ];
-                        const grid=q('#flipGrid');
-                        imgs.forEach((src,i)=>{
-                            const el=document.createElement('div'); el.className='flip';
-                            const backText = randomCompliment();
-                            el.innerHTML=`<div class="flip-inner">
-                                <div class="flip-face flip-front photo" style="background-image:url('${src}')"></div>
-                                <div class="flip-face flip-back">${backText}</div>
-                            </div>`;
-                            el.addEventListener('click',()=> el.classList.toggle('flipped'));
-                            stylizeFlip(el,i+1);
-                            grid.appendChild(el);
+                        const spinnerEl = document.getElementById('spinner');
+                        const spinBtn = document.getElementById('spinBtn');
+                        const revealEl = document.getElementById('giftReveal');
+                        const msgEl = document.getElementById('giftMessage');
+                        
+                        if(!spinBtn) return;
+                        
+                        let spinning = false;
+                        let currentRotation = 0;
+                        
+                        spinBtn.addEventListener('click', function(){
+                            if(spinning || !spinnerEl) return;
+                            
+                            spinning = true;
+                            spinBtn.disabled = true;
+                            
+                            const randomIdx = Math.floor(Math.random() * 4);
+                            const extraSpins = Math.floor(Math.random() * 5) + 8;
+                            const targetRotation = (extraSpins * 360) + (randomIdx * 90);
+                            
+                            spinnerEl.style.transition = 'transform 3s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                            spinnerEl.style.transform = `rotate(${targetRotation}deg)`;
+                            
+                            setTimeout(function(){
+                                spinning = false;
+                                spinBtn.disabled = false;
+                                spinBtn.classList.add('hidden');
+                                revealEl.classList.remove('hidden');
+                                msgEl.textContent = gifts[randomIdx];
+                                popSound();
+                                burst(180);
+                            }, 3000);
                         });
                     })();
 
@@ -516,6 +515,52 @@
                     if(confettiBtn){
                         confettiBtn.addEventListener('click', ()=>{ popSound(); burst(220); });
                     }
+
+                    // Background balloons animation
+                    (function backgroundAnim(){
+                        const root = document.getElementById('bgAnim');
+                        if(!root) return;
+                        function makeBalloon(){
+                            const b = document.createElement('div');
+                            b.className = 'balloon';
+                            const size = 22 + Math.random()*26; // 22-48px
+                            b.style.width = size + 'px';
+                            b.style.height = (size*1.4).toFixed(0) + 'px';
+                            b.style.left = Math.floor(Math.random()*100) + '%';
+                            b.style.animationDuration = (14 + Math.random()*10).toFixed(1) + 's';
+                            b.style.animationDelay = (Math.random()*6).toFixed(1) + 's';
+                            const hue = Math.floor(Math.random()*360);
+                            b.style.background = `radial-gradient(circle at 30% 30%, hsl(${hue},92%,80%), hsl(${hue},70%,60%))`;
+                            root.appendChild(b);
+                            setTimeout(()=>{ b.remove(); }, 30000);
+                        }
+                        function makeSparkle(){
+                            const s = document.createElement('div');
+                            s.className = 'twinkle';
+                            s.style.left = Math.floor(Math.random()*100) + '%';
+                            s.style.top = Math.floor(Math.random()*100) + '%';
+                            s.style.opacity = (0.3 + Math.random()*0.5).toFixed(2);
+                            s.style.animationDelay = (Math.random()*2.5).toFixed(1) + 's';
+                            root.appendChild(s);
+                            setTimeout(()=>{ s.remove(); }, 6500);
+                        }
+                        function makeRibbon(){
+                            const r = document.createElement('div');
+                            r.className = 'bg-ribbon';
+                            r.style.left = Math.floor(Math.random()*100) + '%';
+                            r.style.bottom = '-20vh';
+                            r.style.height = (50 + Math.random()*60).toFixed(0) + 'px';
+                            r.style.setProperty('--rDur', (12 + Math.random()*10).toFixed(1) + 's');
+                            root.appendChild(r);
+                            setTimeout(()=>{ r.remove(); }, 22000);
+                        }
+                        for(let i=0;i<10;i++) makeBalloon();
+                        // Low density to keep performance and subtlety
+                        setInterval(()=> makeBalloon(), 2600);
+                        for(let i=0;i<16;i++) makeSparkle();
+                        setInterval(()=> makeSparkle(), 1200);
+                        setInterval(()=> makeRibbon(), 4000);
+                    })();
                 </script>
             </body>
             </html>
